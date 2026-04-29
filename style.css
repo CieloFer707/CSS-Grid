@@ -1,0 +1,116 @@
+/* Estilos Generales */
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body {
+font-family:Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+/* Cambiar fuentes */
+h1 {
+    font-family: "WindSong", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+h2, p, h3, div {
+    font-family: "Oldenburg", serif;
+    font-weight: 400;
+    font-style: normal; 
+}
+
+/* Activar Grid en el Contenedor */
+.contenedor {
+display:grid;
+gap:15px;
+grid-template-areas:
+"header header"
+"nav nav"
+"main aside"
+"footer footer";
+grid-template-columns:2fr 1fr;
+}
+
+/* Asignar Áreas */
+.header {
+grid-area:header;
+background:#384d48;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.nav {
+grid-area:nav;
+background:#111827;
+padding:15px;
+display:flex;
+gap:15px;
+justify-content:center;
+}
+
+.nav a {
+color:white;
+text-decoration:none;
+}
+
+.main {
+grid-area:main;
+background:white;
+padding:20px;
+}
+
+.aside {
+grid-area:aside;
+background:#d8d4d5;
+padding:20px;
+}
+
+.footer {
+grid-area: footer;
+background:#1e293b;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+/* Crear otra Grid interna */
+.tarjetas {
+margin-top:20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.card {
+background:#e2e2e2;
+padding:25px;
+text-align:center;
+font-weight:bold;
+}
+
+/* Adaptar a celular */
+@media(max-width:768px) {
+.contenedor{
+grid-template-areas:
+"header"
+"nav"
+"main"
+"aside"
+"footer";
+grid-template-columns:1fr;
+}
+
+.tarjetas{
+grid-template-columns:1fr;
+}
+
+.nav{
+flex-direction:column;
+align-items:center;
+}
+}
